@@ -1,0 +1,6 @@
+{
+  "name": "Matiz 2001",
+  "description": "Priručnik, enciklopedija u 12 poglavlja, pametni podsjetnici i servisni dnevnik za Daewoo Matiz 2001 (0.8 F8CV).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
