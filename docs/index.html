@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1565C0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Matiz 2001">
+  <title>Daewoo Matiz 2001 — Instalacija, Enciklopedija i Održavanje</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    :root {
+      --primary: #1565C0;
+      --primary-dark: #0D47A1;
+      --primary-light: #E3F2FD;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1A1C1E;
+      --muted: #5F6368;
+      --ok: #2E7D32;
+      --ok-bg: #E8F5E9;
+      --warn: #D84315;
+      --warn-bg: #FFF3E0;
+      --danger: #B71C1C;
+      --danger-bg: #FFEBEE;
+      --border: #E0E4EA;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: 62px;
+      padding-bottom: 76px;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    header h1 { font-size: 17px; margin: 0; font-weight: 700; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .icon-btn {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #fff;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      font-size: 17px;
+      cursor: pointer;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .install-pill-btn {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .badge {
+      position: absolute;
+      top: -2px; right: -2px;
+      background: #FF5252;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 17px; height: 17px;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 4px;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .install-banner {
+      background: linear-gradient(135deg, #0D47A1, #1976D2);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(21,101,192,0.25);
+    }
+    .install-banner-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .install-banner-top img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+    .install-banner h2 { margin: 0 0 3px; font-size: 17px; }
+    .install-banner p { margin: 0; font-size: 13px; opacity: 0.92; line-height: 1.4; }
+    .install-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1 1 200px;
+    }
+    .btn-glass {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1 1 200px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-ok { background: var(--ok-bg); border-color: #C8E6C9; }
+    .card-warn { background: var(--warn-bg); border-color: #FFE0B2; }
+    .card-info { background: var(--primary-light); border-color: #BBDEFB; }
+    .title { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+    .subtitle { font-size: 13px; color: var(--muted); margin: 0; }
+    .cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-full { width: 100%; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD2DC;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+    .search-box { position: relative; margin-bottom: 10px; }
+    .search-box input {
+      padding-left: 36px;
+      padding-right: 36px;
+      margin: 0;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .search-icon { position: absolute; left: 11px; top: 10px; color: var(--muted); pointer-events: none; }
+    .clear-btn {
+      position: absolute; right: 8px; top: 7px;
+      border: none; background: #EEE; color: #333;
+      width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+      font-size: 13px; display: none;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip-hint { background: #EEF2F6; border-color: transparent; font-weight: 500; }
+    .match-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: #0D47A1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin: 5px 0;
+    }
+    .warn-box {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .diagram-box {
+      background: #F3F6FA;
+      border: 1px solid #D0D8E2;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .fuse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .fuse-item {
+      font-size: 11px; font-weight: 700;
+      padding: 6px 8px; border-radius: 6px;
+      border: 1px solid #999;
+    }
+    ul, ol { margin: 6px 0 10px; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+    li { margin-bottom: 4px; }
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 64px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+    .nav-btn {
+      background: none; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted);
+      font-size: 11px; font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-ico { font-size: 20px; }
+    .photo-strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; }
+    .photo-thumb {
+      position: relative;
+      flex: 0 0 105px;
+      height: 105px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-del {
+      position: absolute; top: 4px; right: 4px;
+      background: rgba(0,0,0,0.65); color: #fff;
+      border: none; border-radius: 50%; width: 22px; height: 22px;
+      font-size: 12px; cursor: pointer;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.48);
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 14px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%; max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .fab {
+      position: fixed;
+      right: 16px; bottom: 78px;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 26px;
+      box-shadow: 0 4px 12px rgba(21,101,192,0.4);
+      cursor: pointer;
+      z-index: 90;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./icon-192.png" alt="Matiz 2001">
+      <h1>Daewoo Matiz 2001</h1>
+    </div>
+    <div class="header-actions">
+      <button class="install-pill-btn" id="btnHeaderInstall">📲 Instaliraj</button>
+      <button class="icon-btn" id="btnGlobalSearch" title="Pretraži sve">🔍</button>
+      <button class="icon-btn" id="btnNotif" title="Podsjetnici">🔔<span class="badge" id="dueBadge" style="display:none">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="install-banner" id="installBanner">
+      <div class="install-banner-top">
+        <img src="./icon-192.png" alt="Matiz 2001 ikona">
+        <div>
+          <h2>Instaliraj Matiz 2001 aplikaciju</h2>
+          <p>Preuzmi Android APK ili instaliraj izravno iz preglednika na početni zaslon za offline rad.</p>
+        </div>
+      </div>
+      <div class="install-actions">
+        <a href="./matiz-2001.apk" download="matiz-2001.apk" class="btn-white" id="btnDownloadApk" style="display:none">📲 Preuzmi Android APK</a>
+        <button class="btn-white" id="btnInstallPwa">⚡ Instaliraj na početni zaslon</button>
+        <button class="btn-glass" id="btnInstallGuide">ℹ️ Upute za instalaciju</button>
+      </div>
+    </section>
+
+    <div id="appContent"></div>
+  </main>
+
+  <button class="fab" id="fabAdd" title="Dodaj podsjetnik">+</button>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="overview"><span class="nav-ico">🚗</span><span>Pregled</span></button>
+    <button class="nav-btn" data-tab="reminders"><span class="nav-ico">📅</span><span>Podsjetnici</span></button>
+    <button class="nav-btn" data-tab="encyclopedia"><span class="nav-ico">📖</span><span>Enciklopedija</span></button>
+    <button class="nav-btn" data-tab="logbook"><span class="nav-ico">📋</span><span>Dnevnik</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'matiz_2001_pwa_v1';
+
+    let deferredPrompt = null;
+    let apkAvailable = false;
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      document.getElementById('installBanner').style.display = 'none';
+    }
+
+    fetch('./matiz-2001.apk', { method: 'HEAD' })
+      .then((res) => {
+        if (res.ok) {
+          apkAvailable = true;
+          document.getElementById('btnDownloadApk').style.display = 'inline-flex';
+        }
+      })
+      .catch(() => {});
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btnInstallPwa').textContent = '⚡ Instaliraj aplikaciju';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+
+    function triggerInstallFlow() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
+        return;
+      }
+      openInstallGuideModal();
+    }
+
+    function openInstallGuideModal() {
+      const apkBlock = apkAvailable
+        ? '<div class="card card-info" style="margin-bottom:10px">' +
+            '<div class="title" style="font-size:15px">1. Android APK instalacija</div>' +
+            '<p class="subtitle" style="margin-bottom:8px">Preuzmite gotovu Android aplikaciju izravno na mobitel:</p>' +
+            '<a href="./matiz-2001.apk" download="matiz-2001.apk" class="btn btn-full" style="text-decoration:none">📲 Preuzmi matiz-2001.apk</a>' +
+          '</div>'
+        : '';
+
+      openModal(
+        '<h3 class="title">Instalacija aplikacije Matiz 2001</h3>' +
+        apkBlock +
+        '<div class="card">' +
+          '<div class="title" style="font-size:15px">Android (Chrome / Edge)</div>' +
+          '<ol>' +
+            '<li>Dodirnite izbornik <strong>⋮</strong> u gornjem desnom kutu preglednika.</li>' +
+            '<li>Odaberite <strong>Instaliraj aplikaciju</strong> ili <strong>Dodaj na početni zaslon</strong>.</li>' +
+            '<li>Potvrdite — aplikacija će raditi preko cijelog zaslona i bez interneta.</li>' +
+          '</ol>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="title" style="font-size:15px">iPhone / iPad (Safari)</div>' +
+          '<ol>' +
+            '<li>Dodirnite gumb <strong>Dijeli (⬆️)</strong> na dnu zaslona.</li>' +
+            '<li>Odaberite <strong>Dodaj na početni zaslon</strong> (Add to Home Screen).</li>' +
+          '</ol>' +
+        '</div>' +
+        '<button class="btn btn-outline btn-full" id="mCloseInstall">Zatvori</button>'
+      );
+      document.getElementById('mCloseInstall').onclick = closeModal;
+    }
+
+    document.getElementById('btnInstallPwa').onclick = triggerInstallFlow;
+    document.getElementById('btnHeaderInstall').onclick = triggerInstallFlow;
+    document.getElementById('btnInstallGuide').onclick = openInstallGuideModal;
+
+    const CATEGORIES = ['Sve', 'Motor', 'Servis', 'Elektrika', 'Kvarovi', 'Podvozje', 'Njega', 'Propisi'];
+    const QUICK_HINTS = ['ulje', 'osiguraci', 'H4', 'zupcasti', 'ler gas', 'gume', 'pranje', 'tehnicki'];
+    const SYNONYMS = [
+      ['ler', 'okretaji', 'gasi', 'iac', 'iacv', 'ventil'],
+      ['far', 'svjetlo', 'svjetla', 'zarulja', 'h4', 'dugo', 'kratko'],
+      ['remen', 'zupcasti', 'razvod', 'pumpa vode'],
+      ['tehnicki', 'registracija', 'pregled', 'polica', 'eko'],
+      ['guma', 'gume', 'felga', 'felge', 'kotac', 'tlak', 'dimenzija'],
+      ['osigurac', 'osiguraci', 'relej', 'struja', 'ne pali'],
+      ['antifriz', 'hladenje', 'temperatura', 'termostat', 'prokuhao'],
+      ['razvodnik', 'paljenje', 'iskra', 'kablovi', 'svjecice', 'trokira'],
+      ['pranje', 'poliranje', 'vosak', 'hrda', 'pragovi', 'lak']
+    ];
+
+    function norm(s) {
+      return String(s || '').toLowerCase()
+        .split('č').join('c')
+        .split('ć').join('c')
+        .split('ž').join('z')
+        .split('š').join('s')
+        .split('đ').join('d');
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .split('&').join('&amp;')
+        .split('<').join('&lt;')
+        .split('>').join('&gt;')
+        .split(String.fromCharCode(34)).join('&quot;')
+        .split("'").join('&#39;');
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function addDays(iso, days) {
+      const d = new Date(iso + 'T12:00:00');
+      d.setDate(d.getDate() + Number(days));
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function daysBetween(isoFrom, isoTo) {
+      const a = new Date(isoFrom + 'T12:00:00');
+      const b = new Date(isoTo + 'T12:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+
+    function formatHrDate(iso) {
+      if (!iso || iso.indexOf('-') === -1) return iso || '';
+      const p = iso.split('-');
+      return p[2] + '.' + p[1] + '.' + p[0] + '.';
+    }
+
+    const CHAPTERS = [
+      {
+        id: 'engine', category: 'Motor',
+        title: '1. Motor 0.8 F8CV — Specifikacije, ulje i svjećice',
+        keywords: ['ulje', '5w30', '10w40', '2.7', 'karter', 'filter ulja', 'svjecice', 'ventili', 'zazor', 'snaga', 'f8cv'],
+        summary: 'Trocilindrični SOHC motor od 796 ccm sa 6 ventila i MPI ubrizgavanjem. Uz redovitu izmjenu ulja vrlo je pouzdan.',
+        specs: [
+          ['Kod motora i zapremnina', 'F8CV — 796 ccm, 3 cilindra, 6 ventila (SOHC)'],
+          ['Snaga / Okretni moment', '38 kW (52 KS) @ 6000 o/min | 68,6 Nm @ 4600 o/min'],
+          ['Prazan hod (ler gas)', '950 o/min (bez klime) | 1000 o/min (s klimom)'],
+          ['Motorno ulje i količina', '2,7 L s filterom (2,5 L bez) — SAE 5W-30, 10W-30 ili 10W-40'],
+          ['Zazor ventila (hladan)', 'Usis: 0,13–0,17 mm | Ispuh: 0,30–0,34 mm'],
+          ['Svjećice i zazor', 'NGK BPR5EY-11 (1,1 mm), Champion RN9YC4 (1,1 mm), Bosch WR8DCX (1,2 mm)'],
+          ['Redoslijed paljenja', '1 - 3 - 2']
+        ],
+        steps: [
+          'Zagrijte motor 5 minuta na ravnoj podlozi i ugasite auto.',
+          'Odvrnite čep kartera (ključ 17 mm) i ispustite staro ulje.',
+          'Skinite stari filter, novu gumenu brtvu namažite svježim uljem i zavrnite rukom.',
+          'Vratite čep s novom podloškom, ulijte 2,5 L ulja, upalite 30 sekundi pa dopunite do MAX (cca 2,7 L).',
+          'Svjećice mijenjajte svakih 30.000 km; pazite na redoslijed kablova 1-3-2.'
+        ],
+        warnings: ['Ne prelijevajte ulje iznad oznake MAX kako ne bi stradale brtve.'],
+        videoQuery: 'Daewoo Matiz 0.8 oil change spark plugs',
+        diagram: 'IGNITION'
+      },
+      {
+        id: 'timing', category: 'Servis',
+        title: '2. Zupčasti remen, natezač i vodena pumpa',
+        keywords: ['zupcasti', 'remen', 'natezac', 'vodena pumpa', 'razvod', 'tdc', 'kanalni remen'],
+        summary: 'Motor F8CV je interferencijski — pucanje zupčastog remena uzrokuje sudar klipova i ventila i skup kvar.',
+        specs: [
+          ['Interval zamjene', 'Svakih 60.000–90.000 km ili najkasnije svakih 5–6 godina'],
+          ['Komplet za zamjenu', 'Zupčasti remen + natezač + vodena pumpa + semeringi po potrebi'],
+          ['Kanalni remen (alternator)', 'Kontrola zategnutosti i pukotina svakih 15.000 km']
+        ],
+        steps: [
+          'Odspojite minus klemu akumulatora i skinite prednji desni kotač s oblogom blatobrana.',
+          'Skinite klinaste remene i donju remenicu radilice.',
+          'Skinite plastične poklopce razvoda (vijci 10 mm).',
+          'Poravnajte oznake bregaste i radilice na gornju mrtvu točku (TDC).',
+          'Zamijenite vodenu pumpu i natezač, stavite remen i ručno okrenite motor 2 puna kruga radi provjere.'
+        ],
+        warnings: ['Ako ste kupili rabljeni Matiz bez računa o zamjeni remena, zamijenite ga odmah.'],
+        videoQuery: 'Daewoo Matiz 0.8 timing belt water pump replacement',
+        diagram: 'NONE'
+      },
+      {
+        id: 'cooling', category: 'Motor',
+        title: '3. Sustav hlađenja, antifriz i termostat',
+        keywords: ['antifriz', 'rashladna', 'tekucina', 'termostat', 'hladnjak', 'ventilator', 'pregrijavanje', 'grijanje'],
+        summary: 'Sustav hlađenja prima 3,8 L tekućine. Zračni čep ili neispravan termostat najčešći su uzrok pregrijavanja.',
+        specs: [
+          ['Kapacitet sustava', '3,8 L (antifriz + destilirana voda 50:50)'],
+          ['Otvaranje termostata', 'Početno na 82 °C | Potpuno otvoren na 95 °C'],
+          ['Ventilator hladnjaka', 'Uključuje se oko 93–96 °C preko ECM-a i releja']
+        ],
+        steps: [
+          'Tekućinu ispuštajte isključivo kada je motor potpuno hladan.',
+          'Ispustite stari antifriz na donjem crijevu hladnjaka i isperite sustav destiliranom vodom.',
+          'Napunite svježu 50:50 mješavinu do MAX na posudi.',
+          'Upalite motor s grijanjem kabine na maksimum i stiskanjem crijeva odzračite dok se ne upali ventilator.'
+        ],
+        warnings: ['Nikada ne otvarajte čep ekspanzijske posude dok je motor vruć!'],
+        videoQuery: 'Daewoo Matiz coolant flush thermostat',
+        diagram: 'NONE'
+      },
+      {
+        id: 'gearbox', category: 'Servis',
+        title: '4. Ručni mjenjač, kvačilo i poluosovine',
+        keywords: ['mjenjac', '75w85', '2.1', 'kvacilo', 'lamela', 'sajla', 'poluosovina', 'manzeta'],
+        summary: '5-stupanjski ručni mjenjač s mehaničkom sajlom kvačila. Pravilno podešena sajla čuva lamelu i sinkrone.',
+        specs: [
+          ['Ulje mjenjača', '2,1 L — SAE 75W-85 (API GL-4)'],
+          ['Spojka (kvačilo)', 'Jednolamelno suho kvačilo na sajlu'],
+          ['Kontrola ulja', 'Svakih 30.000 km razina; izmjena svakih 60.000 km']
+        ],
+        steps: [
+          'Ako teško ulazi u 1. brzinu ili rikverc, najprije podesite maticu na sajli kvačila kod mjenjača.',
+          'Pri zamjeni ulja prvo odvrnite gornji čep za punjenje, tek onda donji za ispuštanje.',
+          'Pri svakom servisu provjerite gumene manžete poluosovina.'
+        ],
+        warnings: [],
+        videoQuery: 'Daewoo Matiz gearbox oil change clutch cable',
+        diagram: 'NONE'
+      },
+      {
+        id: 'brakes', category: 'Podvozje',
+        title: '5. Kočioni sustav (diskovi, bubnjevi, DOT 4)',
+        keywords: ['kocnice', 'diskovi', 'plocice', 'bubnjevi', 'pakne', 'rucna', 'dot4', 'kociona'],
+        summary: 'Naprijed diskovi, straga bubnjevi. Kočionu tekućinu mijenjajte svake 2 godine zbog nakupljanja vlage.',
+        specs: [
+          ['Prednje kočnice', 'Puni diskovi 236 mm'],
+          ['Stražnje kočnice', 'Bubnjevi s automatskim podešavanjem'],
+          ['Kočiona tekućina', 'DOT 3 ili DOT 4 (cca 0,5 L za kompletnu izmjenu)']
+        ],
+        steps: [
+          'Provjeravajte debljinu prednjih pločica svakih 10.000 km.',
+          'Ako ručna lovi previsoko, očistite stražnje bubnjeve i provjerite sajlu.',
+          'Odzračivanje radite od stražnjeg desnog prema prednjem lijevom kotaču.'
+        ],
+        warnings: ['Nikada ne koristite staru otvorenu bocu kočione tekućine.'],
+        videoQuery: 'Daewoo Matiz front brake pads replacement',
+        diagram: 'NONE'
+      },
+      {
+        id: 'wheels', category: 'Podvozje',
+        title: '6. Kotači, gume, felge i tlak',
+        keywords: ['gume', '145/70 r13', '155/65 r13', 'felge', '4x114.3', 'matice', 'tlak', 'centriranje'],
+        summary: 'Tvorničke 13-colne felge s razmakom rupa 4x114,3 mm. Redovita provjera tlaka štedi gorivo i gume.',
+        specs: [
+          ['Tvorničke gume', '145/70 R13 ili 155/65 R13'],
+          ['Razmak rupa (PCD)', '4 x 114,3 mm | Centralna rupa: 69,1 mm'],
+          ['Matice i ET', 'M12 x 1,25 | Offset ET45 | Moment stezanja: 90–100 Nm'],
+          ['Tlak u gumama', '1,9 – 2,1 bar (hladne gume)']
+        ],
+        steps: [
+          'Tlak mjerite jednom mjesečno na hladnim gumama.',
+          'Matice kotača stežite unakrsno i provjerite nakon 50 km.',
+          'Označite pozicije guma (PL, PD, ZL, ZD) kod sezonske zamjene.'
+        ],
+        warnings: [],
+        videoQuery: 'Daewoo Matiz wheel tire change',
+        diagram: 'WHEEL'
+      },
+      {
+        id: 'fuses', category: 'Elektrika',
+        title: '7. Elektrika, akumulator i kutije osigurača',
+        keywords: ['osiguraci', 'kutija', 'ef1', 'ef3', 'ef15', 'ef19', 'relej', 'akumulator', '35ah', 'alternator', 'upaljac'],
+        summary: 'Glavna kutija osigurača je u motornom prostoru (Ef1–Ef20), a pomoćna u kabini lijevo ispod armaturne ploče.',
+        specs: [
+          ['Akumulator i alternator', '12V 35Ah (246 CCA) | Alternator 65A'],
+          ['Ef1 / Ef2 (Glavni)', 'Ef1 50A (ABS) | Ef2 40A (glavno napajanje kabine)'],
+          ['Ef3 / Ef4 / Ef19', 'Ef3 10A (pumpa goriva) | Ef4 10A (injektori) | Ef19 15A (ECM i glavni relej)'],
+          ['Ef8–Ef11 (Svjetla)', '10A duga (D/L) i kratka (D/L) svjetla'],
+          ['Ef14 / Ef15 / Ef17', 'Ef14 10A (klima) | Ef15 25-30A (ventilator) | Ef17 10A (sirena)'],
+          ['Kabina (I/P)', 'Radio, upaljač (15A/20A), brisači, žmigavci, podizači, unutarnje svjetlo']
+        ],
+        steps: [
+          'Prije provjere osigurača izvadite ključ iz kontakt brave.',
+          'Ako auto vergla a pumpa goriva se ne čuje, provjerite Ef3 (10A) i inercijski prekidač.',
+          'Pregorjeli osigurač mijenjajte isključivo istom amperažom.'
+        ],
+        warnings: ['Nikada ne stavljajte jači osigurač ili žicu umjesto osigurača!'],
+        videoQuery: 'Daewoo Matiz 2001 fuse box diagram',
+        diagram: 'FUSES'
+      },
+      {
+        id: 'bulbs', category: 'Elektrika',
+        title: '8. Sve žarulje na Matizu (popis grla i snage)',
+        keywords: ['zarulje', 'h4', 'far', 'pozicija', 'w5w', 'zmigavac', 'stop', 'tablica', 'rikverc', 'maglenka'],
+        summary: 'Kompletan popis žarulja kako biste uvijek kupili ispravan model za prednje, bočne i stražnje lampe.',
+        specs: [
+          ['Glavni far (kratko + dugo)', 'H4 12V 60/55W (grlo P43t)'],
+          ['Prednja pozicija i tablica', 'W5W (T10) 12V 5W'],
+          ['Prednji/stražnji žmigavci', 'PY21W (narančasta) ili P21W 12V 21W'],
+          ['Bočni žmigavac', 'WY5W / W5W 12V 5W'],
+          ['Stop + stražnja pozicija', 'P21/5W 12V 21/5W'],
+          ['Rikverc i maglenka', 'P21W 12V 21W'],
+          ['Kabina', 'C5W (31 mm) ili W5W ovisno o lampi']
+        ],
+        steps: [
+          'Staklo nove H4 žarulje ne dirajte golim prstima zbog masnoće.',
+          'Stražnje lampe skidaju se nakon odvrtanja vijaka s unutarnje strane ruba prtljažnika.'
+        ],
+        warnings: [],
+        videoQuery: 'Daewoo Matiz headlight bulb H4 replacement',
+        diagram: 'BULBS'
+      },
+      {
+        id: 'faults', category: 'Kvarovi',
+        title: '9. Česti kvarovi i brza dijagnostika Matiza',
+        keywords: ['kvar', 'nece upaliti', 'vergla', 'gasi se', 'trza', 'ler', 'iac', 'razvodnik', 'opticki senzor', 'inercijski'],
+        summary: 'Najčešći tipični kvarovi na Matizu 2001 (0.8 F8CV) i brzi koraci za pronalazak uzroka.',
+        specs: [
+          ['Nemiran ler / gašenje', 'Zaprljan IAC ventil ler gasa na usisu, prljava klapna ili MAP/TPS senzor'],
+          ['Trokiranje ili gašenje po kiši/vrućini', 'Vlaga ili kvar optičkog senzora u razvodniku paljenja, kapa razvodnika ili bobina'],
+          ['Vergla, ne dobiva gorivo', 'Aktivirani inercijski prekidač goriva, osigurač Ef3 (10A) ili pumpa goriva'],
+          ['Cviljenje pri paljenju', 'Labav kanalni remen alternatora ili slab akumulator 35Ah']
+        ],
+        steps: [
+          'Skinite i očistite IAC ventil sprejem za klapne ako okretaji variraju ili se motor gasi na semaforu.',
+          'Kod gašenja po kiši provjerite kondenzat u kapi razvodnika i kablove svjećica.',
+          'Nakon jakog udarca u rupu pritisnite gumeni vrh inercijskog prekidača goriva.'
+        ],
+        warnings: ['Ne perite motor miniwashem bez zaštite razvodnika paljenja i alternatora!'],
+        videoQuery: 'Daewoo Matiz idle air control valve distributor problem',
+        diagram: 'NONE'
+      },
+      {
+        id: 'dashboard', category: 'Kvarovi',
+        title: '10. Lampice na instrument tabli i značenje',
+        keywords: ['lampice', 'check engine', 'ulje', 'akumulator', 'temperatura', 'abs', 'airbag', 'rucna', 'tabla'],
+        summary: 'Što znači svaka kontrolna lampica i kada je obavezno odmah zaustaviti vozilo.',
+        specs: [
+          ['Crvena kantica ulja', 'HITNO STANI — prenizak tlak ulja! Odmah ugasite motor.'],
+          ['Crveni termometar', 'HITNO STANI — pregrijavanje motora! Provjerite rashladnu tekućinu kad se ohladi.'],
+          ['Crveni akumulator', 'Alternator ne puni bateriju (remen ili regler/alternator).'],
+          ['Crveni uskličnik (!)', 'Podignuta ručna kočnica ili premalo kočione tekućine.'],
+          ['Žuti motor (Check Engine)', 'Greška senzora/ubrizgavanja — očitati OBD dijagnostiku.']
+        ],
+        steps: [
+          'Svaka crvena lampica ulja ili temperature znači momentalno zaustavljanje na sigurnom.',
+          'Pri davanju kontakta sve lampice moraju zasvijetliti i ugasiti se nakon paljenja.'
+        ],
+        warnings: [],
+        videoQuery: 'car dashboard warning lights explained',
+        diagram: 'NONE'
+      },
+      {
+        id: 'care', category: 'Njega',
+        title: '11. Enciklopedija njege: pranje, poliranje i hrđa',
+        keywords: ['pranje', 'poliranje', 'vosak', 'hrda', 'korozija', 'pragovi', 'blatobrani', 'zima', 'sol'],
+        summary: 'Matiz iz 2001. najviše strada od hrđe na pragovima i stražnjim rubovima blatobrana. Redovito pranje i vosak produljuju život karoserije.',
+        specs: [
+          ['Pranje auta', 'Svakih 14 dana (2x mjesečno), zimi svakih 7–10 dana zbog soli'],
+          ['Poliranje i vosak', '2 do 3 puta godišnje (proljeće i pred zimu)'],
+          ['Kritične točke hrđe', 'Stražnji rubovi blatobrana, pragovi, donji rubovi vrata, podnica']
+        ],
+        steps: [
+          'Perite u hladu metodom dvije kante i autošamponom.',
+          'Temeljito isperite blatobrane, pragove i podvozje.',
+          'Nakon sušenja nanesite vosak, a pred zimu namažite gumene brtve vrata silikonom.'
+        ],
+        warnings: [],
+        videoQuery: 'how to wash wax protect car from rust',
+        diagram: 'NONE'
+      },
+      {
+        id: 'inspection', category: 'Propisi',
+        title: '12. Priprema za tehnički pregled i oprema',
+        keywords: ['tehnicki', 'registracija', 'eko test', 'oprema', 'trokut', 'prva pomoc', 'prsluk', 'brisaci'],
+        summary: 'Kontrolni popis dan prije tehničkog pregleda kako biste prošli bez ponavljanja.',
+        specs: [
+          ['Dokumenti', 'Prometna dozvola i važeća polica osiguranja'],
+          ['Obvezna oprema', 'Prsluk, trokut, prva pomoć (važeći datum), rezervne žarulje'],
+          ['Najčešći padovi', 'Žarulje, ručna kočnica, eko-test, gume, pragovi']
+        ],
+        steps: [
+          'Provjerite svu rasvjetu, brisače, prskalice i trubu.',
+          'Prije eko-testa vozite 15–20 minuta da se motor i katalizator zagriju.',
+          'Provjerite dubinu profila guma (min 1,6 mm ljetne / 4 mm zimske).'
+        ],
+        warnings: [],
+        videoQuery: 'car inspection checklist before MOT',
+        diagram: 'NONE'
+      }
+    ];
+
+    function defaultState() {
+      const today = todayISO();
+      return {
+        profile: {
+          modelName: 'Daewoo Matiz 2001 (M100)',
+          engineSpec: '0.8i F8CV (796 ccm, 38 kW / 52 KS)',
+          plateNumber: 'ZG-0000-MT',
+          vinNumber: 'KLA4M11CD1C...',
+          currentKm: 145000
+        },
+        tasks: [
+          { id: 'oil', title: 'Zamjena motornog ulja i filtera', category: 'Servis i mehanika', intervalDays: 365, intervalKm: 10000, lastDoneDate: today, lastDoneKm: 145000, notes: '2,7 L ulja (5W-30 ili 10W-40) s filterom' },
+          { id: 'timing', title: 'Zupčasti remen, natezač i vodena pumpa', category: 'Servis i mehanika', intervalDays: 1825, intervalKm: 60000, lastDoneDate: today, lastDoneKm: 120000, notes: 'Interferencijski motor — redovito kontrolirati!' },
+          { id: 'spark', title: 'Svjećice i kablovi paljenja', category: 'Servis i mehanika', intervalDays: 730, intervalKm: 30000, lastDoneDate: today, lastDoneKm: 140000, notes: 'NGK BPR5EY-11 / Champion RN9YC4' },
+          { id: 'brake_fluid', title: 'Zamjena kočione tekućine (DOT 4)', category: 'Servis i mehanika', intervalDays: 730, intervalKm: 40000, lastDoneDate: today, lastDoneKm: 135000, notes: 'Svake 2 godine zbog vlage' },
+          { id: 'coolant', title: 'Kontrola / zamjena antifriza', category: 'Servis i mehanika', intervalDays: 730, intervalKm: 40000, lastDoneDate: today, lastDoneKm: 135000, notes: 'Kapacitet sustava: 3,8 L' },
+          { id: 'tech', title: 'Tehnički pregled i registracija', category: 'Tehnički i dokumenti', intervalDays: 365, intervalKm: null, lastDoneDate: addDays(today, -180), lastDoneKm: 140000, notes: 'Prometna, osiguranje, trokut, prsluk, prva pomoć' },
+          { id: 'wash', title: 'Pranje automobila (2x mjesečno)', category: 'Pranje i njega', intervalDays: 14, intervalKm: null, lastDoneDate: today, lastDoneKm: 145000, notes: 'Pranje izvana i iznutra svakih 14 dana' },
+          { id: 'polish', title: 'Poliranje i zaštita laka voskom', category: 'Pranje i njega', intervalDays: 120, intervalKm: null, lastDoneDate: today, lastDoneKm: 145000, notes: 'Zaštita pragova i rubova blatobrana' },
+          { id: 'tires_season', title: 'Sezonska zamjena guma (ljeto/zima)', category: 'Gume i podvozje', intervalDays: 180, intervalKm: null, lastDoneDate: today, lastDoneKm: 145000, notes: '145/70 R13 ili 155/65 R13' },
+          { id: 'tire_pressure', title: 'Provjera tlaka u gumama i tekućine stakla', category: 'Gume i podvozje', intervalDays: 30, intervalKm: null, lastDoneDate: today, lastDoneKm: 145000, notes: '1,9 - 2,1 bar (hladne gume)' }
+        ],
+        logs: [],
+        photos: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'overview';
+    let encQuery = '';
+    let encCategory = 'Sve';
+    let expandedChapterId = 'engine';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateBadge();
+    }
+
+    function getTaskStatus(task) {
+      const today = todayISO();
+      const daysRem = task.intervalDays ? daysBetween(today, addDays(task.lastDoneDate, task.intervalDays)) : null;
+      const kmRem = task.intervalKm ? (task.lastDoneKm + task.intervalKm) - state.profile.currentKm : null;
+      const warnDays = task.category.indexOf('Tehni') !== -1 ? 14 : 5;
+      const due = (daysRem !== null && daysRem <= warnDays) || (kmRem !== null && kmRem <= 500);
+      return { daysRem, kmRem, due };
+    }
+
+    function updateBadge() {
+      const dueCount = state.tasks.filter(t => getTaskStatus(t).due).length;
+      const badge = document.getElementById('dueBadge');
+      if (dueCount > 0) {
+        badge.textContent = dueCount;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function expandTerms(token) {
+      const g = SYNONYMS.find(arr => arr.some(w => w.indexOf(token) !== -1 || token.indexOf(w) !== -1));
+      return g ? Array.from(new Set([token].concat(g))) : [token];
+    }
+
+    function searchEncyclopedia(query, cat) {
+      const pool = cat === 'Sve' ? CHAPTERS : CHAPTERS.filter(c => c.category === cat);
+      const clean = norm(query.trim());
+      if (!clean) return pool.map(ch => ({ ch, score: 1, matchedIn: [] }));
+      const tokens = clean.split(' ').filter(Boolean);
+      const out = [];
+
+      for (const ch of pool) {
+        const nTitle = norm(ch.title);
+        const nCat = norm(ch.category);
+        const nKeys = ch.keywords.map(norm);
+        const nSum = norm(ch.summary);
+        const nSteps = ch.steps.map(norm);
+        const nWarn = ch.warnings.map(norm);
+        let total = 0;
+        const where = [];
+        let ok = true;
+
+        for (const tok of tokens) {
+          const vars = expandTerms(tok);
+          let s = 0;
+          if (vars.some(v => nTitle.indexOf(v) !== -1)) { s += 12; if (where.indexOf('Naslov') === -1) where.push('Naslov'); }
+          if (vars.some(v => nKeys.some(k => k.indexOf(v) !== -1))) { s += 9; if (where.indexOf('Ključne riječi') === -1) where.push('Ključne riječi'); }
+          if (vars.some(v => nCat.indexOf(v) !== -1)) { s += 6; if (where.indexOf('Kategorija') === -1) where.push('Kategorija'); }
+          if (vars.some(v => nSum.indexOf(v) !== -1)) { s += 5; if (where.indexOf('Opis') === -1) where.push('Opis'); }
+          const hitSpec = ch.specs.find(pair => {
+            const txt = norm(pair[0] + ' ' + pair[1]);
+            return vars.some(v => txt.indexOf(v) !== -1);
+          });
+          if (hitSpec) { s += 7; const lbl = 'Podatak: ' + hitSpec[0]; if (where.indexOf(lbl) === -1) where.push(lbl); }
+          if (vars.some(v => nSteps.some(st => st.indexOf(v) !== -1))) { s += 4; if (where.indexOf('Koraci') === -1) where.push('Koraci'); }
+          if (vars.some(v => nWarn.some(w => w.indexOf(v) !== -1))) { s += 4; if (where.indexOf('Upozorenje') === -1) where.push('Upozorenje'); }
+          if (s === 0) { ok = false; break; }
+          total += s;
+        }
+        if (ok && total > 0) {
+          if (nTitle.indexOf(clean) !== -1) total += 15;
+          out.push({ ch, score: total, matchedIn: where.slice(0, 3) });
+        }
+      }
+      return out.sort((a, b) => b.score - a.score);
+    }
+
+    function renderDiagram(type) {
+      if (type === 'FUSES') {
+        const list = [
+          ['Ef1 50A (ABS)', '#FFEBEE', '#E53935'], ['Ef2 40A (Kabina)', '#FFF3E0', '#FB8C00'],
+          ['Ef3 10A (Pumpa)', '#FFEBEE', '#E53935'], ['Ef4 10A (Injektori)', '#FFEBEE', '#E53935'],
+          ['Ef8-11 10A (Svjetla)', '#E3F2FD', '#1E88E5'], ['Ef14 10A (Klima)', '#E0F7FA', '#00ACC1'],
+          ['Ef15 30A (Ventilator)', '#E8F5E9', '#43A047'], ['Ef19 15A (ECM)', '#E0F2F1', '#00897B']
+        ];
+        return '<div class="diagram-box"><div style="font-weight:700;font-size:13px">Shema kutije osigurača u motoru (Ef1–Ef20)</div><div class="fuse-grid">' +
+          list.map(f => '<div class="fuse-item" style="background:' + f[1] + ';border-color:' + f[2] + '">' + f[0] + '</div>').join('') +
+          '</div></div>';
+      }
+      if (type === 'BULBS') {
+        const b = [
+          ['Farovi (kratko/dugo)', 'H4 60/55W'], ['Pozicija + Tablica', 'W5W 5W'],
+          ['Stop + Str. pozicija', 'P21/5W'], ['Žmigavci / Rikverc', 'PY21W / P21W']
+        ];
+        return '<div class="diagram-box"><div style="font-weight:700;font-size:13px">Brzi pregled žarulja</div><div class="fuse-grid">' +
+          b.map(x => '<div class="fuse-item" style="background:#FFF8E1;border-color:#FFB300">' + x[0] + '<br><span style="font-size:13px">' + x[1] + '</span></div>').join('') +
+          '</div></div>';
+      }
+      if (type === 'WHEEL') {
+        return '<div class="diagram-box"><div style="font-weight:700;font-size:13px">Shema felge: PCD 4 x 114,3 mm | CB 69,1 mm</div>' +
+          '<svg viewBox="0 0 220 130" width="100%" height="125">' +
+          '<circle cx="110" cy="65" r="52" fill="none" stroke="#37474F" stroke-width="7"/>' +
+          '<circle cx="110" cy="65" r="15" fill="none" stroke="#607D8B" stroke-width="3"/>' +
+          '<circle cx="86" cy="41" r="6" fill="#D32F2F"/><circle cx="134" cy="41" r="6" fill="#D32F2F"/>' +
+          '<circle cx="86" cy="89" r="6" fill="#D32F2F"/><circle cx="134" cy="89" r="6" fill="#D32F2F"/>' +
+          '<line x1="86" y1="41" x2="134" y2="89" stroke="#D32F2F" stroke-width="1.5"/>' +
+          '</svg><div style="font-size:12px;color:#444">Navoj matica: M12x1.25 | Guma: 145/70 R13 ili 155/65 R13</div></div>';
+      }
+      if (type === 'IGNITION') {
+        return '<div class="diagram-box"><div style="font-weight:700;font-size:13px">Raspored cilindara i paljenja (1 - 3 - 2)</div>' +
+          '<svg viewBox="0 0 260 80" width="100%" height="75">' +
+          '<rect x="20" y="10" width="220" height="60" rx="10" fill="none" stroke="#455A64" stroke-width="3"/>' +
+          '<circle cx="62" cy="40" r="18" fill="none" stroke="#1976D2" stroke-width="3"/><text x="58" y="45" font-size="13" font-weight="bold">1</text>' +
+          '<circle cx="130" cy="40" r="18" fill="none" stroke="#1976D2" stroke-width="3"/><text x="126" y="45" font-size="13" font-weight="bold">2</text>' +
+          '<circle cx="198" cy="40" r="18" fill="none" stroke="#1976D2" stroke-width="3"/><text x="194" y="45" font-size="13" font-weight="bold">3</text>' +
+          '</svg><div style="font-size:12px;color:#444">Cilindar 1 uz remen -> Cilindar 2 sredina -> Cilindar 3 uz mjenjač</div></div>';
+      }
+      return '';
+    }
+
+    function render() {
+      const main = document.getElementById('appContent');
+      document.getElementById('fabAdd').style.display = activeTab === 'reminders' ? 'block' : 'none';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+
+      if (activeTab === 'overview') {
+        const due = state.tasks.filter(t => getTaskStatus(t).due);
+        let html = '<div class="card">' +
+          '<div class="row-between"><h2 class="title">' + esc(state.profile.modelName) + '</h2>' +
+          '<button class="btn btn-sm btn-outline" id="btnEditProfile">Uredi</button></div>' +
+          '<p class="subtitle">' + esc(state.profile.engineSpec) + '</p>' +
+          '<div style="margin-top:10px;font-size:14px;line-height:1.6">' +
+          '<div>Registracija: <strong>' + esc(state.profile.plateNumber) + '</strong></div>' +
+          '<div>Trenutna kilometraža: <strong style="color:var(--primary)">' + state.profile.currentKm + ' km</strong></div>' +
+          '<div style="font-size:12px;color:var(--muted)">Šasija (VIN): ' + esc(state.profile.vinNumber) + '</div>' +
+          '</div></div>';
+
+        html += '<div class="card card-info" style="cursor:pointer" id="goEncCard">' +
+          '<div class="title">📖 Mala enciklopedija Matiz 2001</div>' +
+          '<p class="subtitle">12 poglavlja, sheme osigurača, žarulja, kvarovi i pametna tražilica</p></div>';
+
+        html += '<div class="card ' + (due.length ? 'card-warn' : 'card-ok') + '" style="cursor:pointer" id="goRemCard">' +
+          '<div class="title">' + (due.length ? '⚠️ Imate ' + due.length + ' skorih ili dospjelih obveza' : '✅ Svi rokovi održavanja su uredni!') + '</div>' +
+          '<p class="subtitle">Dodirnite za upravljanje podsjetnicima (ulje, tehnički, pranje, gume)</p></div>';
+
+        due.forEach(t => {
+          const st = getTaskStatus(t);
+          const parts = [];
+          if (st.daysRem !== null) parts.push(st.daysRem <= 0 ? 'Dospjelo (' + (-st.daysRem) + ' d)' : 'Za ' + st.daysRem + ' dana');
+          if (st.kmRem !== null) parts.push(st.kmRem <= 0 ? 'Prekoračeno ' + (-st.kmRem) + ' km' : 'Za ' + st.kmRem + ' km');
+          html += '<div class="card"><div style="font-weight:700;font-size:15px">' + esc(t.title) + '</div>' +
+            '<div style="font-size:13px;color:var(--warn);margin-top:3px">' + parts.join(' | ') + '</div></div>';
+        });
+
+        html += '<div class="card"><div class="title" style="font-size:15px">Sigurnosna kopija podataka</div>' +
+          '<p class="subtitle" style="margin-bottom:8px">Preuzmite ili vratite podatke servisa i slika.</p>' +
+          '<div class="row-between"><button class="btn btn-sm btn-outline" id="btnExport">Preuzmi JSON</button>' +
+          '<label class="btn btn-sm btn-outline" style="margin:0">Učitaj JSON<input type="file" id="fileImport" accept=".json" style="display:none"></label></div></div>';
+
+        main.innerHTML = html;
+        document.getElementById('btnEditProfile').onclick = openEditProfile;
+        document.getElementById('goEncCard').onclick = () => { activeTab = 'encyclopedia'; render(); };
+        document.getElementById('goRemCard').onclick = () => { activeTab = 'reminders'; render(); };
+        document.getElementById('btnExport').onclick = exportBackup;
+        document.getElementById('fileImport').onchange = importBackup;
+      }
+      else if (activeTab === 'reminders') {
+        let html = '';
+        state.tasks.forEach(t => {
+          const st = getTaskStatus(t);
+          const parts = [];
+          if (st.daysRem !== null) parts.push(st.daysRem <= 0 ? 'Rok istekao (' + (-st.daysRem) + ' d)' : 'Preostalo: ' + st.daysRem + ' dana');
+          if (st.kmRem !== null) parts.push(st.kmRem <= 0 ? 'Prekoračeno ' + (-st.kmRem) + ' km' : 'Preostalo: ' + st.kmRem + ' km');
+          html += '<div class="card ' + (st.due ? 'card-warn' : '') + '">' +
+            '<div class="row-between"><div><span class="cat-tag">' + esc(t.category) + '</span>' +
+            '<div class="title" style="font-size:16px">' + esc(t.title) + '</div></div>' +
+            '<button class="btn btn-sm btn-danger del-task" data-id="' + esc(t.id) + '">Obriši</button></div>' +
+            (t.notes ? '<div class="subtitle" style="margin-bottom:6px">' + esc(t.notes) + '</div>' : '') +
+            '<div style="font-size:13px;font-weight:700;color:' + (st.due ? 'var(--warn)' : 'var(--ok)') + ';margin-bottom:8px">' + parts.join(' • ') + '</div>' +
+            '<button class="btn btn-full done-task" data-id="' + esc(t.id) + '">✓ Označi kao obavljeno danas</button></div>';
+        });
+        main.innerHTML = html || '<div class="card">Nema podsjetnika. Kliknite + za dodavanje.</div>';
+        document.querySelectorAll('.done-task').forEach(b => b.onclick = () => openCompleteTask(b.dataset.id));
+        document.querySelectorAll('.del-task').forEach(b => b.onclick = () => {
+          state.tasks = state.tasks.filter(x => x.id !== b.dataset.id);
+          saveState(); render();
+        });
+      }
+      else if (activeTab === 'encyclopedia') {
+        const matches = searchEncyclopedia(encQuery, encCategory);
+        if (encQuery.trim() && matches.length > 0 && !matches.some(m => m.ch.id === expandedChapterId)) {
+          expandedChapterId = matches[0].ch.id;
+        }
+        let html = '<div class="search-box">' +
+          '<span class="search-icon">🔍</span>' +
+          '<input type="text" id="encSearchInput" value="' + esc(encQuery) + '" placeholder="Traži u enciklopediji (ulje, osigurac, H4, ler...) ">' +
+          '<button class="clear-btn" id="btnClearEnc" style="display:' + (encQuery ? 'block' : 'none') + '">✕</button></div>';
+
+        html += '<div class="chips">' + CATEGORIES.map(c =>
+          '<button class="chip ' + (encCategory === c ? 'active' : '') + ' cat-chip" data-cat="' + c + '">' + c + '</button>'
+        ).join('') + '</div>';
+
+        if (!encQuery.trim()) {
+          html += '<div class="chips">' + QUICK_HINTS.map(h =>
+            '<button class="chip chip-hint hint-chip" data-hint="' + h + '">#' + h + '</button>'
+          ).join('') + '</div>';
+        }
+
+        if (!matches.length) {
+          html += '<div class="card" style="text-align:center"><div class="title">Nema rezultata za "' + esc(encQuery) + '"</div>' +
+            '<p class="subtitle">Pokušajte s kraćom riječi ili prebacite na kategoriju Sve.</p>' +
+            '<button class="btn btn-outline btn-sm" style="margin-top:8px" id="btnResetEnc">Prikaži cijelu enciklopediju</button></div>';
+        } else {
+          matches.forEach(m => {
+            const ch = m.ch;
+            const isOpen = expandedChapterId === ch.id;
+            html += '<div class="card">' +
+              '<div class="chapter-head" data-id="' + ch.id + '" style="cursor:pointer">' +
+              '<div class="row-between"><span class="cat-tag">' + esc(ch.category) + '</span>' +
+              '<span style="font-size:12px;color:var(--muted)">' + (isOpen ? 'Sakrij ▲' : 'Otvori ▼') + '</span></div>' +
+              '<div class="title" style="font-size:16px">' + esc(ch.title) + '</div>' +
+              (m.matchedIn.length ? '<div class="match-badge">Pronađeno u: ' + esc(m.matchedIn.join(' • ')) + '</div>' : '') +
+              '<p class="subtitle">' + esc(ch.summary) + '</p></div>';
+
+            if (isOpen) {
+              html += '<hr style="border:none;border-top:1px solid var(--border);margin:10px 0">';
+              html += renderDiagram(ch.diagram);
+              html += '<strong style="font-size:13px">Tehnički podaci:</strong><ul>' +
+                ch.specs.map(sp => '<li><strong>' + esc(sp[0]) + ':</strong> ' + esc(sp[1]) + '</li>').join('') + '</ul>';
+              html += '<strong style="font-size:13px">Upute i savjeti:</strong><ol>' +
+                ch.steps.map(st => '<li>' + esc(st) + '</li>').join('') + '</ol>';
+              ch.warnings.forEach(w => { html += '<div class="warn-box">VAŽNO: ' + esc(w) + '</div>'; });
+              const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ch.videoQuery);
+              html += '<a href="' + yt + '" target="_blank" rel="noopener" class="btn btn-outline btn-full" style="margin-top:10px;text-decoration:none">▶ Otvori video upute na YouTubeu</a>';
+            }
+            html += '</div>';
+          });
+        }
+        main.innerHTML = html;
+
+        const inp = document.getElementById('encSearchInput');
+        inp.oninput = (e) => { encQuery = e.target.value; renderEncOnlyFocus(); };
+        document.getElementById('btnClearEnc').onclick = () => { encQuery = ''; render(); };
+        document.querySelectorAll('.cat-chip').forEach(b => b.onclick = () => { encCategory = b.dataset.cat; render(); });
+        document.querySelectorAll('.hint-chip').forEach(b => b.onclick = () => { encQuery = b.dataset.hint; render(); });
+        const resetBtn = document.getElementById('btnResetEnc');
+        if (resetBtn) resetBtn.onclick = () => { encQuery = ''; encCategory = 'Sve'; render(); };
+        document.querySelectorAll('.chapter-head').forEach(h => h.onclick = () => {
+          expandedChapterId = expandedChapterId === h.dataset.id ? null : h.dataset.id;
+          render();
+        });
+      }
+      else if (activeTab === 'logbook') {
+        const totalCost = state.logs.reduce((acc, l) => acc + (Number(l.cost) || 0), 0).toFixed(2);
+        let html = '<div class="card"><div class="row-between"><div class="title">Moje slike (računi, dijelovi)</div>' +
+          '<label class="btn btn-sm" style="margin:0">+ Dodaj sliku<input type="file" id="photoInput" accept="image/*" style="display:none"></label></div>';
+        if (state.photos.length) {
+          html += '<div class="photo-strip">' + state.photos.map((p, idx) =>
+            '<div class="photo-thumb"><img src="' + p + '" alt="Slika"><button class="photo-del" data-idx="' + idx + '">✕</button></div>'
+          ).join('') + '</div>';
+        } else {
+          html += '<p class="subtitle" style="margin-top:6px">Još niste dodali fotografije iz mobitela.</p>';
+        }
+        html += '</div>';
+
+        html += '<div class="row-between" style="margin:8px 4px"><strong>Povijest održavanja (' + state.logs.length + ')</strong>' +
+          '<strong style="color:var(--primary)">Ukupno: ' + totalCost + ' €</strong></div>';
+
+        if (!state.logs.length) {
+          html += '<div class="card"><p class="subtitle">Kada u kartici Podsjetnici označite zadatak kao obavljen, zapis će se spremiti ovdje.</p></div>';
+        } else {
+          state.logs.forEach(l => {
+            html += '<div class="card"><div class="row-between"><div>' +
+              '<div style="font-weight:700">' + esc(l.title) + '</div>' +
+              '<div style="font-size:12px;color:var(--primary);font-weight:600">' + esc(formatHrDate(l.date)) + ' • ' + l.km + ' km • ' + l.cost + ' €</div>' +
+              (l.notes ? '<div class="subtitle" style="margin-top:3px">' + esc(l.notes) + '</div>' : '') +
+              '</div><button class="btn btn-sm btn-danger del-log" data-id="' + esc(l.id) + '">Obriši</button></div></div>';
+          });
+        }
+        main.innerHTML = html;
+        document.getElementById('photoInput').onchange = handlePhotoUpload;
+        document.querySelectorAll('.photo-del').forEach(b => b.onclick = () => {
+          state.photos.splice(Number(b.dataset.idx), 1);
+          saveState(); render();
+        });
+        document.querySelectorAll('.del-log').forEach(b => b.onclick = () => {
+          state.logs = state.logs.filter(x => x.id !== b.dataset.id);
+          saveState(); render();
+        });
+      }
+    }
+
+    function renderEncOnlyFocus() {
+      const pos = document.getElementById('encSearchInput').selectionStart;
+      render();
+      const inp = document.getElementById('encSearchInput');
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    }
+
+    function openModal(innerHtml) {
+      document.getElementById('modalBox').innerHTML = innerHtml;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+    document.getElementById('modalBackdrop').onclick = (e) => { if (e.target.id === 'modalBackdrop') closeModal(); };
+
+    function openEditProfile() {
+      openModal('<h3 class="title">Ažuriraj podatke Matiza</h3>' +
+        '<label>Kilometraža (km)<input type="number" id="edKm" value="' + state.profile.currentKm + '"></label>' +
+        '<label>Registracija<input type="text" id="edPlate" value="' + esc(state.profile.plateNumber) + '"></label>' +
+        '<label>Broj šasije (VIN)<input type="text" id="edVin" value="' + esc(state.profile.vinNumber) + '"></label>' +
+        '<div class="row-between"><button class="btn btn-outline" id="mCancel">Odustani</button><button class="btn" id="mSave">Spremi</button></div>');
+      document.getElementById('mCancel').onclick = closeModal;
+      document.getElementById('mSave').onclick = () => {
+        state.profile.currentKm = parseInt(document.getElementById('edKm').value, 10) || state.profile.currentKm;
+        state.profile.plateNumber = document.getElementById('edPlate').value.trim() || state.profile.plateNumber;
+        state.profile.vinNumber = document.getElementById('edVin').value.trim() || state.profile.vinNumber;
+        saveState(); closeModal(); render();
+      };
+    }
+
+    function openCompleteTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      openModal('<h3 class="title">Završi: ' + esc(t.title) + '</h3>' +
+        '<p class="subtitle" style="margin-bottom:8px">Bilježi se na trenutnoj kilometraži: ' + state.profile.currentKm + ' km</p>' +
+        '<label>Trošak (EUR)<input type="number" step="0.01" id="cCost" value="0"></label>' +
+        '<label>Bilješka (npr. koje ulje/dijelovi)<input type="text" id="cNote" placeholder="Opcionalno"></label>' +
+        '<div class="row-between"><button class="btn btn-outline" id="mCancel">Odustani</button><button class="btn" id="mSave">Spremi u dnevnik</button></div>');
+      document.getElementById('mCancel').onclick = closeModal;
+      document.getElementById('mSave').onclick = () => {
+        const today = todayISO();
+        t.lastDoneDate = today;
+        t.lastDoneKm = state.profile.currentKm;
+        const cost = parseFloat(document.getElementById('cCost').value) || 0;
+        const notes = document.getElementById('cNote').value.trim();
+        state.logs.unshift({ id: String(Date.now()), date: today, km: state.profile.currentKm, title: t.title, cost, notes });
+        saveState(); closeModal(); render();
+      };
+    }
+
+    function openAddTask() {
+      openModal('<h3 class="title">Novi podsjetnik</h3>' +
+        '<label>Naziv<input type="text" id="nTitle" placeholder="npr. Čišćenje klime"></label>' +
+        '<label>Kategorija<select id="nCat">' +
+        '<option>Servis i mehanika</option><option>Tehnički i dokumenti</option><option selected>Pranje i njega</option><option>Gume i podvozje</option>' +
+        '</select></label>' +
+        '<label>Ponavljaj svakih (dana)<input type="number" id="nDays" value="30"></label>' +
+        '<label>Ili svakih (km) — opcionalno<input type="number" id="nKm" placeholder="npr. 10000"></label>' +
+        '<label>Napomena<input type="text" id="nNote"></label>' +
+        '<div class="row-between"><button class="btn btn-outline" id="mCancel">Odustani</button><button class="btn" id="mSave">Dodaj</button></div>');
+      document.getElementById('mCancel').onclick = closeModal;
+      document.getElementById('mSave').onclick = () => {
+        const title = document.getElementById('nTitle').value.trim();
+        if (!title) return;
+        state.tasks.push({
+          id: String(Date.now()),
+          title,
+          category: document.getElementById('nCat').value,
+          intervalDays: parseInt(document.getElementById('nDays').value, 10) || null,
+          intervalKm: parseInt(document.getElementById('nKm').value, 10) || null,
+          lastDoneDate: todayISO(),
+          lastDoneKm: state.profile.currentKm,
+          notes: document.getElementById('nNote').value.trim()
+        });
+        saveState(); closeModal(); render();
+      };
+    }
+
+    function openGlobalSearch() {
+      openModal('<h3 class="title">Pretraži cijelu aplikaciju</h3>' +
+        '<div class="search-box"><span class="search-icon">🔍</span>' +
+        '<input type="text" id="gInput" placeholder="ulje, H4, osigurač, pranje, gume..."></div>' +
+        '<div id="gResults" style="max-height:55vh;overflow-y:auto"></div>' +
+        '<button class="btn btn-outline btn-full" style="margin-top:10px" id="mClose">Zatvori</button>');
+      document.getElementById('mClose').onclick = closeModal;
+      const gIn = document.getElementById('gInput');
+      const gRes = document.getElementById('gResults');
+      gIn.focus();
+      gIn.oninput = () => {
+        const q = gIn.value.trim();
+        const nq = norm(q);
+        if (!nq) { gRes.innerHTML = '<p class="subtitle">Upišite pojam za pretragu Enciklopedije, Podsjetnika i Dnevnika.</p>'; return; }
+        const chHits = searchEncyclopedia(q, 'Sve');
+        const tHits = state.tasks.filter(t => norm(t.title + ' ' + t.notes + ' ' + t.category).indexOf(nq) !== -1);
+        const lHits = state.logs.filter(l => norm(l.title + ' ' + l.notes + ' ' + l.date).indexOf(nq) !== -1);
+        let out = '';
+        if (chHits.length) {
+          out += '<div class="cat-tag">Enciklopedija (' + chHits.length + ')</div>';
+          chHits.forEach(m => {
+            out += '<div class="card g-ch" data-id="' + m.ch.id + '" style="cursor:pointer;padding:10px"><strong>' + esc(m.ch.title) + '</strong>' +
+              '<div style="font-size:11px;color:var(--primary)">' + esc(m.matchedIn.join(' • ')) + '</div></div>';
+          });
+        }
+        if (tHits.length) {
+          out += '<div class="cat-tag">Podsjetnici (' + tHits.length + ')</div>';
+          tHits.forEach(t => {
+            out += '<div class="card g-rem" style="cursor:pointer;padding:10px"><strong>' + esc(t.title) + '</strong></div>';
+          });
+        }
+        if (lHits.length) {
+          out += '<div class="cat-tag">Dnevnik (' + lHits.length + ')</div>';
+          lHits.forEach(l => {
+            out += '<div class="card g-log" style="cursor:pointer;padding:10px"><strong>' + esc(l.title) + '</strong> (' + esc(formatHrDate(l.date)) + ')</div>';
+          });
+        }
+        gRes.innerHTML = out || '<p class="subtitle">Nema rezultata.</p>';
+        gRes.querySelectorAll('.g-ch').forEach(el => el.onclick = () => {
+          encQuery = q; encCategory = 'Sve'; expandedChapterId = el.dataset.id; activeTab = 'encyclopedia'; closeModal(); render();
+        });
+        gRes.querySelectorAll('.g-rem').forEach(el => el.onclick = () => { activeTab = 'reminders'; closeModal(); render(); });
+        gRes.querySelectorAll('.g-log').forEach(el => el.onclick = () => { activeTab = 'logbook'; closeModal(); render(); });
+      };
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 720;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          state.photos.unshift(canvas.toDataURL('image/jpeg', 0.72));
+          saveState(); render();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'matiz-2001-backup-' + todayISO() + '.json';
+      a.click();
+    }
+
+    function importBackup(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.profile && data.tasks) { state = Object.assign(defaultState(), data); saveState(); render(); alert('Podaci uspješno učitani!'); }
+        } catch (err) { alert('Neispravna backup datoteka.'); }
+      };
+      r.readAsText(f);
+    }
+
+    function triggerBrowserNotification() {
+      const due = state.tasks.filter(t => getTaskStatus(t).due);
+      const msg = due.length ? 'Dospjelo: ' + due.map(t => t.title).join(', ') : 'Sve je uredno! Nema hitnih zadataka za Matiz.';
+      if ('Notification' in window) {
+        if (Notification.permission === 'granted') {
+          new Notification('Daewoo Matiz 2001 Podsjetnik', { body: msg });
+        } else if (Notification.permission !== 'denied') {
+          Notification.requestPermission().then(p => {
+            if (p === 'granted') new Notification('Daewoo Matiz 2001 Podsjetnik', { body: msg });
+            else alert(msg);
+          });
+        } else {
+          alert(msg);
+        }
+      } else {
+        alert(msg);
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => { activeTab = b.dataset.tab; render(); });
+    document.getElementById('fabAdd').onclick = openAddTask;
+    document.getElementById('btnGlobalSearch').onclick = openGlobalSearch;
+    document.getElementById('btnNotif').onclick = triggerBrowserNotification;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    updateBadge();
+    render();
+  </script>
+</body>
+</html>
