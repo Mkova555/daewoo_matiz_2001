@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Daewoo Matiz 2001 — Priručnik i Održavanje",
+  "short_name": "Matiz 2001",
+  "description": "Enciklopedija u 12 poglavlja, pametni podsjetnici i servisni dnevnik za Daewoo Matiz 2001 (0.8 F8CV).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F9",
+  "theme_color": "#1565C0",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
